@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amarante&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Aladin&display=swap" rel="stylesheet">
+<title>10x10 Emoji Memory Duel</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Amarante';
+    background:
+        radial-gradient(circle at 20% 30%, rgba(139,0,0,0.15), transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(255,0,0,0.1), transparent 40%),
+        linear-gradient(135deg, #000000, #2a0000);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.top-header {
+    background: linear-gradient(to right, black, #330000, black);
+    border-bottom: 2px solid red;
+    padding: 15px;
+    text-align: center;
+    font-family: 'Aladin';
+    font-size: 28px;
+    text-shadow: 0 0 15px red;
+}
+
+#game-info {
+    text-align: center;
+    padding: 10px;
+    background: linear-gradient(to right, rgba(0,0,0,0.9), rgba(50,0,0,0.8));
+    border-bottom: 1px solid #660000;
+    box-shadow: 0 0 20px black inset;
+}
+
+#turn {
+    font-size: 18px;
+    margin: 5px;
+    text-shadow: 0 0 10px red;
+}
+
+#game-info p {
+    margin: 5px;
+}
+
+button {
+    margin-top: 5px;
+    padding: 8px 20px;
+    background: linear-gradient(to right, #800000, #b30000);
+    border: 2px solid black;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 15px red;
+    font-family: 'Amarante';
+}
+
+button:hover {
+    transform: scale(1.05);
+    background: red;
+}
+
+.board-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 4px;
+    width: calc(100vw - 20px);
+    height: calc(100vh - 180px);
+    max-width: 90vh;
+    max-height: 90vh;
+}
+
+.card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.35s;
+    cursor: pointer;
+    font-size: calc((100vh - 180px) / 10 * 0.5);
+}
+
+.card.flip {
+    transform: rotateY(180deg);
+}
+
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backface-visibility: hidden;
+}
+
+.front {
+    background: linear-gradient(to bottom, black, #1a0000);
+    border: 1px solid #660000;
+    box-shadow: 0 0 8px rgba(255,0,0,0.6);
+}
+
+.back {
+    background: linear-gradient(to bottom, #330000, #660000);
+    transform: rotateY(180deg);
+}
+
+.matched .back {
+    background: darkred;
+    box-shadow: 0 0 12px white;
+}
+
+#winner-screen {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.95);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-size: 28px;
+    text-shadow: 0 0 15px red;
+}
+
+#winner-screen button {
+    margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-header">Emoji Memory Duel — 10 x 10</div>
+
+<div id="game-info">
+    <p id="turn"></p>
+    <p>Player 1: <span id="score1">0</span> | Player 2: <span id="score2">0</span></p>
+    <button onclick="startGame()">Restart</button>
+    <button onclick="goHome()">Back to Home</button>
+</div>
+
+<div class="board-container">
+    <div class="board" id="board"></div>
+</div>
+
+<div id="winner-screen">
+    <div id="winner-text"></div>
+    <button onclick="startGame()">Try Again</button>
+    <button onclick="goHome()">Exit to Home</button>
+</div>
+
+<script>
+const board = document.getElementById("board");
+const turnText = document.getElementById("turn");
+const score1Text = document.getElementById("score1");
+const score2Text = document.getElementById("score2");
+const winnerScreen = document.getElementById("winner-screen");
+const winnerText = document.getElementById("winner-text");
+
+// 50 unique emojis for 10x10 (50 pairs = 100 tiles)
+const baseEmojis = [
+"😀","😎","🤖","👻","🎃","🐶","🐱","🦊","🐼","🐸",
+"🦁","🐵","🐷","🐙","🦄","🐝","🐢","🐳","🦋","🌈",
+"⭐","❄️","⚡","🌙","🍎","🍕","🍩","🍔","🍟","⚽",
+"🏀","🎮","🎲","🎸","🎧","🚗","✈️","🚀","🏆","💎",
+"🧲","🧸","🎁","📱","💡","🔔","🎯","🕹️","🧩","🎹"
+];
+
+let symbols = [];
+let firstCard = null;
+let secondCard = null;
+let lockBoard = false;
+let currentPlayer;
+let scores;
+
+function startGame() {
+    board.innerHTML = "";
+    winnerScreen.style.display = "none";
+
+    symbols = [];
+    baseEmojis.forEach(e => {
+        symbols.push(e);
+        symbols.push(e);
+    });
+
+    shuffle(symbols);
+
+    scores = {1: 0, 2: 0};
+    score1Text.textContent = 0;
+    score2Text.textContent = 0;
+
+    currentPlayer = Math.random() < 0.5 ? 1 : 2;
+    turnText.textContent = "Player " + currentPlayer + "'s Turn";
+
+    firstCard = null;
+    secondCard = null;
+    lockBoard = false;
+
+    symbols.forEach(symbol => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.dataset.symbol = symbol;
+
+        card.innerHTML = `
+            <div class="card-face front">?</div>
+            <div class="card-face back">${symbol}</div>
+        `;
+
+        card.addEventListener("click", flipCard);
+        board.appendChild(card);
+    });
+}
+
+function shuffle(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+}
+
+function flipCard() {
+    if (lockBoard) return;
+    if (this.classList.contains("flip") || this.classList.contains("matched")) return;
+
+    this.classList.add("flip");
+
+    if (!firstCard) {
+        firstCard = this;
+        return;
+    }
+
+    secondCard = this;
+    lockBoard = true;
+    checkMatch();
+}
+
+function checkMatch() {
+    if (firstCard.dataset.symbol === secondCard.dataset.symbol) {
+        firstCard.classList.add("matched");
+        secondCard.classList.add("matched");
+        scores[currentPlayer]++;
+        updateScores();
+        resetTurn(true);
+    } else {
+        setTimeout(() => {
+            firstCard.classList.remove("flip");
+            secondCard.classList.remove("flip");
+            resetTurn(false);
+        }, 500);
+    }
+}
+
+function resetTurn(correct) {
+    firstCard = null;
+    secondCard = null;
+    lockBoard = false;
+
+    if (!correct) currentPlayer = currentPlayer === 1 ? 2 : 1;
+
+    turnText.textContent = "Player " + currentPlayer + "'s Turn";
+    checkGameEnd();
+}
+
+function updateScores() {
+    score1Text.textContent = scores[1];
+    score2Text.textContent = scores[2];
+}
+
+function checkGameEnd() {
+    if (document.querySelectorAll(".matched").length === 100) {
+        let message;
+        if (scores[1] > scores[2]) message = "Player 1 Wins!";
+        else if (scores[2] > scores[1]) message = "Player 2 Wins!";
+        else message = "It's a Tie!";
+        winnerText.textContent = message;
+        winnerScreen.style.display = "flex";
+    }
+}
+
+function goHome() {
+    window.location.href = "index.html"; 
+}
+
+startGame();
+</script>
+
+</body>
+</html>

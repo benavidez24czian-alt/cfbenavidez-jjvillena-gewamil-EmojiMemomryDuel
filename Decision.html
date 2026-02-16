@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amarante&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Aladin&display=swap" rel="stylesheet">
+<title>Select Game Mode</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Amarante';
+    background:
+        radial-gradient(circle at 20% 30%, rgba(139,0,0,0.15), transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(255,0,0,0.1), transparent 40%),
+        linear-gradient(135deg, #000000, #2a0000);
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.top-header {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+    font-family: 'Aladin';
+    font-size: 30px;
+    background: linear-gradient(to right, black, #330000, black);
+    border-bottom: 2px solid red;
+    text-shadow: 0 0 15px red;
+}
+
+.mode-container {
+    background: linear-gradient(to bottom, rgba(0,0,0,0.85), rgba(40,0,0,0.9));
+    padding: 60px 80px;
+    border-radius: 20px;
+    border: 2px solid #660000;
+    box-shadow: 0 0 40px black inset, 0 0 30px red;
+    text-align: center;
+}
+
+.mode-container h1 {
+    margin-bottom: 40px;
+    font-size: 40px;
+    text-shadow: 0 0 15px red;
+}
+
+.mode-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.mode-btn {
+    padding: 20px 100px;
+    font-size: 24px;
+    border-radius: 14px;
+    border: 2px solid black;
+    background: linear-gradient(to right, #800000, #b30000);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 0 20px red;
+}
+
+.mode-btn:hover {
+    transform: scale(1.08);
+    background: linear-gradient(to right, red, #ff3333);
+    box-shadow: 0 0 30px red;
+}
+
+.back-btn {
+    margin-top: 40px;
+    padding: 12px 50px;
+    background: black;
+    border: 2px solid red;
+    color: white;
+    font-size: 18px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.back-btn:hover {
+    background: #330000;
+}
+</style>
+</head>
+<body>
+
+<div class="top-header">Emoji Memory Duel</div>
+
+<div class="mode-container">
+    <h1>Select Board Size</h1>
+
+    <div class="mode-buttons">
+        <button class="mode-btn" onclick="window.location.href='game4x4.html'">4 x 4 Tiles</button>
+        <button class="mode-btn" onclick="window.location.href='game8x8.html'">8 x 8 Tiles</button>
+        <button class="mode-btn" onclick="window.location.href='game10x10.html'">10 x 10 Tiles</button>
+    </div>
+
+    <button class="back-btn" onclick="window.location.href='index.html'">Back</button>
+</div>
+
+</body>
+</html>

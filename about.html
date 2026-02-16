@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>About - Emoji Memory Duel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amarante&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Aladin&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Amarante';
+    background:
+        radial-gradient(circle at 20% 30%, rgba(139,0,0,0.15), transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(255,0,0,0.1), transparent 40%),
+        linear-gradient(135deg, #000000, #2a0000);
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+.side-line {
+    position: fixed;
+    width: 14px;
+    height: 100%;
+    background: linear-gradient(to bottom, black, red, black);
+    box-shadow: 0 0 20px red;
+    top: 0;
+}
+.side-line.left { left: 0; }
+.side-line.right { right: 0; }
+
+.top-header {
+    background: linear-gradient(to right, black, #330000, black);
+    border-bottom: 2px solid red;
+    padding: 18px;
+    font-size: 30px;
+    font-family: 'Aladin';
+    text-align: center;
+    letter-spacing: 2px;
+    text-shadow: 0 0 15px red;
+}
+
+.main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+}
+
+.card {
+    max-width: 900px;
+    width: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.85), rgba(50,0,0,0.9));
+    border-radius: 20px;
+    border: 2px solid #660000;
+    box-shadow: 0 0 25px black inset, 0 0 20px red;
+    padding: 50px;
+}
+
+h1 {
+    font-size: 58px;
+    text-align: center;
+    margin-bottom: 30px;
+    text-shadow: 0 0 20px red;
+}
+
+h2 {
+    color: #ff4d4d;
+    margin-top: 30px;
+}
+
+h3 {
+    color: #ff9999;
+    margin-top: 15px;
+}
+
+p, li {
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+ul {
+    padding-left: 25px;
+}
+
+/* BUTTON */
+.back-btn {
+    display: block;
+    margin: 40px auto 0 auto;
+    background: linear-gradient(to right, #800000, #b30000);
+    border: 2px solid black;
+    color: white;
+    padding: 18px 60px;
+    font-size: 22px;
+    border-radius: 14px;
+    cursor: pointer;
+    box-shadow: 0 0 20px red;
+}
+
+.back-btn:hover {
+    transform: scale(1.05);
+    background: linear-gradient(to right, red, #ff3333);
+}
+
+footer {
+    height: 120px;
+    background: linear-gradient(to right, black, #330000, black);
+    border-top: 2px solid red;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    text-shadow: 0 0 10px red;
+}
+</style>
+</head>
+<body>
+
+<div class="side-line left"></div>
+<div class="side-line right"></div>
+
+<div class="top-header">Emoji Memory Duel — About</div>
+
+<div class="main">
+    <div class="card">
+        <h1> About The Game </h1>
+
+        <h2> Game Overview</h2>
+        <p>
+            Our Emoji Memory Pair Game is a fun and interactive card-matching game 
+            designed to test a player’s memory, focus, and concentration. Players flip
+            two cards at a time to find matching emoji pairs, trying to remember their
+            positions with each turn. The game combines colorful visuals with a simple
+            objective, making it enjoyable and easy to understand for players of all ages.
+        </p>
+        <p>
+            This game helps improve memory, concentration, and focus while providing 
+            an enjoyable challenge for players of all ages. The fewer moves you make, 
+            the better your score!
+        </p>
+
+        <h2> About The Authors</h2>
+        <h3>Zian Benavidez, Gabriel Wamil, and Nathaniel Villena</h3>
+        <p>
+            This project was created through teamwork and collaboration. Zian developed the 
+            main game functionality and designed the home page to ensure the game runs smoothly 
+            and looks visually appealing. Gabriel focused on creating and explaining the game 
+            mechanics clearly for users. And lastly, this About page was written by Nathaniel to 
+            present the purpose, features, and story behind our project. Each member contributed 
+            their skills to complete the game successfully.
+        </p>
+
+        <h2> How It Was Built</h2>
+        <p>
+            We built the Emoji Memory Duel by combining our knowledge of programming, design, 
+            and planning. We first discussed the concept and divided the tasks based on our strengths.
+            The game logic was coded to handle card flipping and matching, while the layout and pages
+            were designed to be simple and user-friendly. Through collaboration, testing, and improvements,
+            we were able to create a fully functional and enjoyable memory game.
+        </p>
+
+        <h2> References </h2>
+        <ul>
+            <li>W3Schools: <a href="https://www.w3schools.com" target="_blank" style="color:#ff6666;">https://www.w3schools.com</a></li>
+            <li>MDN Web Docs: <a href="https://developer.mozilla.org" target="_blank" style="color:#ff6666;">https://developer.mozilla.org</a></li>
+            <li>CSS-Tricks: <a href="https://css-tricks.com" target="_blank" style="color:#ff6666;">https://css-tricks.com</a></li>
+        </ul>
+
+        <h1>Thank you for playing our Emoji Memory Duel! </h1>
+
+        <button class="back-btn" onclick="goBack()">Back to Menu</button>
+    </div>
+</div>
+
+<footer>
+Emoji Duel — Memory Battle © 2026
+</footer>
+
+<script>
+function goBack(){
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
